@@ -282,8 +282,12 @@ button {
   border-radius: 50%;
   background: var(--blue);
 }
-.status-dot.experience { background: var(--green); }
-.status-dot.concept { background: var(--purple); }
+.status-dot.experience,
+.status-dot.playbook { background: var(--green); }
+.status-dot.concept,
+.status-dot.idea { background: var(--purple); }
+.status-dot.perspective { background: var(--blue); }
+.status-dot.reflection { background: #c2416f; }
 .status-dot.warning { background: #ef8d11; }
 .status-dot.pending { background: #8da0ba; }
 
@@ -337,11 +341,58 @@ button {
   font-weight: 650;
 }
 
-.mini-status.insight { background: var(--blue-soft); color: var(--blue); }
-.mini-status.experience { background: var(--green-soft); color: var(--green); }
-.mini-status.concept { background: var(--purple-soft); color: var(--purple); }
+.mini-status.insight,
+.mini-status.perspective { background: var(--blue-soft); color: var(--blue); }
+.mini-status.experience,
+.mini-status.playbook { background: var(--green-soft); color: var(--green); }
+.mini-status.concept,
+.mini-status.idea { background: var(--purple-soft); color: var(--purple); }
+.mini-status.reflection { background: #fff0f5; color: #b53463; }
 .mini-status.pending { background: var(--yellow-soft); color: #a86d00; }
 .mini-status.warning { background: #ffebe4; color: #b84a32; }
+
+.chip.privacy-on {
+  background: #fff0f5;
+  color: #b53463;
+  border: 1px solid #f7cadb;
+}
+
+.onboarding-grid {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
+.onboarding-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 13px;
+  background: #f9fbff;
+}
+
+.onboarding-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.onboarding-card-head strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.onboarding-card p {
+  margin: 2px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4b5870;
+}
+
+.onboarding-card .example {
+  color: #7c879c;
+  font-style: italic;
+}
 
 .detail {
   padding: 12px 0 96px;

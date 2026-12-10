@@ -10,8 +10,8 @@ import {
   TagSummary,
 } from '@/types/idea';
 
-const STORAGE_KEY = 'idea_library_sandbox_v1';
-const TAGS_KEY = 'idea_library_sandbox_tags_v1';
+const STORAGE_KEY = 'idea_library_sandbox_v2';
+const TAGS_KEY = 'idea_library_sandbox_tags_v2';
 
 function cloneSeed(): IdeaRecord[] {
   return JSON.parse(JSON.stringify(SANDBOX_SEED_IDEAS)) as IdeaRecord[];
@@ -99,28 +99,29 @@ function simulateDeterministicOrganization(text: string): {
     };
   }
 
-  let semantic_type: SemanticType = '洞見';
-  let needs_review = false;
-  let review_state: 'A' | 'B' | 'C' = 'A';
+  let semantic_type: SemanticType = 'perspective';
+  const needs_review = false;
+  const review_state: 'A' | 'B' | 'C' = 'A';
 
-  if (/試過|親身|之前做|實測|失敗咗|學到|上次/.test(cleaned)) {
-    semantic_type = '實踐經驗';
-  } else if (/想做|可以整|將來|構想|開發|設計一個|探索/.test(cleaned)) {
-    semantic_type = '構想';
-  } else if (/最好|應該|記得要|唔好/.test(cleaned) && !/我覺得|我發現|觀察/.test(cleaned)) {
-    semantic_type = '實踐經驗';
-    needs_review = true;
-    review_state = 'B';
+  if (/好攰|好累|想喊|想哭|一事無成|唔開心|不開心|唔自在|壓力大|焦慮|emo/i.test(cleaned)) {
+    semantic_type = 'reflection';
+  } else if (/試過|親身|之前做|實測|失敗咗|學到|上次|記得要|一定要|唔好忘記|踩坑/.test(cleaned)) {
+    semantic_type = 'playbook';
+  } else if (/想做|可以整|將來|構想|開發|設計一個|探索|不如整/.test(cleaned)) {
+    semantic_type = 'idea';
   }
 
   const shortTitle = cleaned.replace(/[，。！？\n].*$/, '').slice(0, 26);
   const title = shortTitle.length >= 6 ? shortTitle : cleaned.slice(0, 24);
 
   const tags: string[] = [];
-  if (/AI|模型|LLM|Prompt|GPT|Qwen/i.test(cleaned)) tags.push('AI 產品');
-  if (/產品|設計|用戶|體驗|PWA|介面/.test(cleaned)) tags.push('產品設計');
-  if (/效率|時間|整理|習慣/.test(cleaned)) tags.push('生活效率');
-  if (!tags.length) tags.push('個人思考');
+  if (semantic_type !== 'reflection') {
+    if (/AI|模型|LLM|Prompt|GPT|Qwen/i.test(cleaned)) tags.push('AI');
+    if (/產品|設計|用戶|體驗|PWA|介面/.test(cleaned)) tags.push('產品管理');
+    if (/效率|時間|整理|習慣|開會/.test(cleaned)) tags.push('工作效率');
+    if (/財務|報表|投資|錢/.test(cleaned)) tags.push('財務');
+    if (!tags.length) tags.push('個人成長');
+  }
 
   return {
     semantic_type,
@@ -128,7 +129,7 @@ function simulateDeterministicOrganization(text: string): {
     review_state,
     title,
     refined_text: cleaned,
-    core_meaning: `（Sandbox 模擬摘要）${title}`,
+    core_meaning: semantic_type === 'reflection' ? '' : `（Sandbox 模擬摘要）${title}`,
     tags: tags.slice(0, 3),
   };
 }
@@ -202,7 +203,7 @@ export const sandboxAdapter: IdeaDataAdapter = {
       mode: 'sandbox',
       ideas,
       tags: buildTagSummary(ideas),
-      model: { id: 'qwen/qwen3.8-27b (Sandbox Recorded)', promptVersion: 'v0.5.7' },
+      model: { id: 'qwen/qwen3.8-27b (Sandbox Recorded)', promptVersion: 'v0.6.1' },
     };
   },
 
@@ -244,7 +245,7 @@ export const sandboxAdapter: IdeaDataAdapter = {
       review_confirmed_at: '',
       analysis_request_id: 'sb_anl_' + Date.now(),
       analysis_updated_at: now,
-      prompt_version: 'v0.5.7',
+      prompt_version: 'v0.6.1',
       model_id: org.modelId,
       stale: false,
       trace_id: 'trc_sb_' + Date.now().toString(36),

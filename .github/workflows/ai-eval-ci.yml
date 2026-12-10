@@ -8,21 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       dataset:
-        description: 'Evaluation dataset (v057_regression4 or golden20)'
+        description: 'Evaluation dataset (v2_regression or golden20_v2)'
         required: true
-        default: 'v057_regression4'
+        default: 'v2_regression'
         type: choice
         options:
-          - v057_regression4
-          - golden20
-      baseline:
-        description: 'Baseline prompt version'
+          - v2_regression
+          - golden20_v2
+      prompt:
+        description: 'Prompt version to evaluate'
         required: true
-        default: 'v0.5.7'
-      candidate:
-        description: 'Candidate prompt version'
-        required: true
-        default: 'v0.5.8'
+        default: 'v0.6.1'
 
 jobs:
   build-and-typecheck:
@@ -70,10 +66,9 @@ jobs:
             echo "⚠️ GROQ_API_KEY secret not set in GitHub Repository Secrets — skipping live LLM eval gate." >> $GITHUB_STEP_SUMMARY
             exit 0
           fi
-          DATASET="${{ github.event.inputs.dataset || 'v057_regression4' }}"
-          BASELINE="${{ github.event.inputs.baseline || 'v0.5.7' }}"
-          CANDIDATE="${{ github.event.inputs.candidate || 'v0.5.8' }}"
-          node evals/run_eval.mjs --dataset "$DATASET" --baseline "$BASELINE" --candidate "$CANDIDATE"
+          DATASET="${{ github.event.inputs.dataset || 'v2_regression' }}"
+          PROMPT="${{ github.event.inputs.prompt || 'v0.6.1' }}"
+          node evals/run_v2_eval.mjs --dataset "$DATASET" --prompt "$PROMPT"
       - name: Upload Eval Report Artifact
         if: always()
         uses: actions/upload-artifact@v4

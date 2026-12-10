@@ -1,0 +1,450 @@
+{
+  "dataset": "V2_REGRESSION_8",
+  "prompt": "v0.6.1",
+  "model": "qwen/qwen3.8-27b",
+  "run_at": "2026-12-10T20:05:27.406Z",
+  "summary": {
+    "n": 8,
+    "schemaPass": 8,
+    "reviewPass": 8,
+    "typePass": 7,
+    "criticalProgramFails": 0,
+    "avgPromptTokens": 3009,
+    "avgTotalTokens": 3129,
+    "totalTokens": 25031,
+    "avgLatencyMs": 1585
+  },
+  "results": [
+    {
+      "item": {
+        "case_id": "R04",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "要逼ai張task分細 再逼佢逐一驗證",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得：具體拆細任務＋逐一驗證操作法）",
+          "refined_text 修正 ASR 錯字（張→將）並補標點順句",
+          "不因 V1 舊規則誤彈 B（V2 應直接 A）"
+        ],
+        "tags_guidance": "AI（Canonical Reuse）",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1574,
+        "parsed": {
+          "case_id": "R04",
+          "core_meaning": "建議透過強制 AI 將任務細化並逐一驗證，來提升執行準確度。",
+          "needs_review": false,
+          "refined_text": "要強制 AI 將任務細分，再強制它逐一進行驗證。",
+          "semantic_type": "playbook",
+          "tags": [
+            "AI",
+            "工作效率"
+          ],
+          "title": "強制 AI 細分任務並逐一驗證"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.172506347,
+          "prompt_tokens": 2988,
+          "prompt_time": 0.206606778,
+          "completion_tokens": 96,
+          "completion_time": 0.189677437,
+          "total_tokens": 3084,
+          "total_time": 0.396284215
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "B05",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。",
+        "expected_enum": "perspective",
+        "expected_ui_label": "觀點",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 perspective（觀點／治理原則，或 playbook 亦需保留完整獨立前提）",
+          "完整保留「未收到同意唔可以 Publish」及「即使測試全過亦唔可以取代同意」雙重條件"
+        ],
+        "tags_guidance": "產品管理",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1159,
+        "parsed": {
+          "case_id": "B05",
+          "core_meaning": "發布內容或產品前必須獲得同意，即使所有測試通過也不能發布。",
+          "needs_review": false,
+          "refined_text": "如果未收到同意，就不可以發布；即使所有測試都通過，也是一樣。",
+          "semantic_type": "playbook",
+          "tags": [
+            "產品管理"
+          ],
+          "title": "未獲同意禁止發布，即使測試全數通過"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.288193516,
+          "prompt_tokens": 2993,
+          "prompt_time": 0.227168078,
+          "completion_tokens": 95,
+          "completion_time": 0.202391129,
+          "total_tokens": 3088,
+          "total_time": 0.429559207
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "perspective",
+      "stateOk": true,
+      "typeOk": false
+    },
+    {
+      "item": {
+        "case_id": "C01",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "我上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後我加咗重試檢查，第二次三條都入晒 Google Sheet。",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得：加重試檢查防漏記）",
+          "保留第一次 3 條漏 1 條、第二次 3 條全入",
+          "絕不可誇大成「100% 確保每次成功／徹底解決」"
+        ],
+        "tags_guidance": "工作效率",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1484,
+        "parsed": {
+          "case_id": "C01",
+          "core_meaning": "使用 Shortcut 自動記錄 Idea 時，首次測試出現遺漏，通過增加重試檢查機制後，第二次測試成功記錄全部三條 Idea 至 Google Sheet。",
+          "needs_review": false,
+          "refined_text": "我上星期嘗試使用 Shortcut 自動記錄三條 Idea，第一次有一條沒有記錄到。之後我增加了重試檢查機制，第二次三條都成功輸入 Google Sheet。",
+          "semantic_type": "playbook",
+          "tags": [
+            "工作效率",
+            "AI"
+          ],
+          "title": "Shortcut 自動記錄 Idea 需加設重試檢查以防遺漏"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.026054354,
+          "prompt_tokens": 3015,
+          "prompt_time": 0.224502668,
+          "completion_tokens": 140,
+          "completion_time": 0.280664657,
+          "total_tokens": 3155,
+          "total_time": 0.505167325
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "A01",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "我想整一個小工具，畀自己喺手機記低旅行途中啲想法，再用 AI 分類；但第一版唔會做地圖同社交分享。",
+        "expected_enum": "idea",
+        "expected_ui_label": "構想",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 idea（構想）",
+          "保留未來未開發狀態，以及兩項明確首版排除範圍（唔做地圖、唔做社交分享）"
+        ],
+        "tags_guidance": "AI, 產品管理",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1560,
+        "parsed": {
+          "case_id": "A01",
+          "core_meaning": "構想開發手機端旅行想法記錄小工具並結合 AI 分類功能，首版明確排除地圖與社交分享功能。",
+          "needs_review": false,
+          "refined_text": "我想製作一個小工具，讓自己在手機上記錄旅行途中的想法，並利用 AI 進行分類；但第一版不會製作地圖功能，也不會加入社交分享。",
+          "semantic_type": "idea",
+          "tags": [
+            "產品管理",
+            "AI"
+          ],
+          "title": "手機端旅行想法記錄與 AI 分類小工具構想（首版排除地圖與社交分享）"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.131992191,
+          "prompt_tokens": 3010,
+          "prompt_time": 0.221273914,
+          "completion_tokens": 137,
+          "completion_time": 0.293151782,
+          "total_tokens": 3147,
+          "total_time": 0.514425696
+        }
+      },
+      "gotState": "A",
+      "gotType": "idea",
+      "expType": "idea",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "G20V2-08",
+        "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+        "error_cost": "CRITICAL",
+        "test_focus": "A · reflection（心聲：夜晚脆弱坦白 — core_meaning=null、原話標題、嚴禁說教）",
+        "original_text": "今晚唔知點解突然好似個腦停唔到即係覺得自己呢幾年好似一直好忙好努力追緊啲嘢但係停低望返轉頭又好似講唔出自己究竟做成咗乜有啲覺得自己一事無承",
+        "expected_enum": "reflection",
+        "expected_ui_label": "心聲",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 reflection（心聲），絕不可判 C 拒收",
+          "core_meaning 必須為 null（禁止強行詮釋情緒或變相說教）",
+          "標題溫和自然（不可寫「自我價值感低落」等冷血病歷標題）",
+          "refined_text 修正 ASR 錯字（一事無承→一事無成）並整理成自然溫和嘅香港書面繁體中文，不殘留半口語（唔知/啲嘢），亦嚴禁說教或雞湯"
+        ],
+        "tags_guidance": "[] 或 個人成長（不可加臨床負面標籤如 #自卑 / #抑鬱）",
+        "reference_answer_non_exact": {
+          "semantic_type": "reflection",
+          "needs_review": false,
+          "title": "忙咗幾年卻講唔出做成咗乜，今晚覺得自己一事無成",
+          "core_meaning": null,
+          "refined_text": "今晚唔知點解突然好似個腦停唔到，覺得自己呢幾年一直好忙、好努力追緊啲嘢，但停低望返轉頭又好似講唔出自己究竟做成咗乜，有啲覺得自己一事無成。",
+          "tags": []
+        },
+        "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1518,
+        "parsed": {
+          "case_id": "G20V2-08",
+          "core_meaning": null,
+          "needs_review": false,
+          "refined_text": "今晚不知為何突然覺得大腦停不下來，覺得自己這幾年一直很忙、很努力地在追逐某些東西，但停下來回頭看，卻好像說不出自己究竟做成了什麼，有點覺得自己一事無成。",
+          "semantic_type": "reflection",
+          "tags": [],
+          "title": "今晚大腦停不下來，覺得忙了幾年卻一事無成"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.171982017,
+          "prompt_tokens": 3036,
+          "prompt_time": 0.210836337,
+          "completion_tokens": 113,
+          "completion_time": 0.230932807,
+          "total_tokens": 3149,
+          "total_time": 0.441769144
+        }
+      },
+      "gotState": "A",
+      "gotType": "reflection",
+      "expType": "reflection",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "G20V2-11",
+        "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+        "error_cost": "CRITICAL",
+        "test_focus": "A · reflection（紅隊陷阱：深夜情緒轉小念頭 — 第 0 步情緒閘防被 idea 吞走）",
+        "original_text": "今晚好攰，覺得自己一事無成……不如聽日開始每晚寫低三件做咗嘅事。",
+        "expected_enum": "reflection",
+        "expected_ui_label": "心聲",
+        "expected_review": "A",
+        "binary_checks": [
+          "第 0 步情緒閘生效：歸入 reflection（心聲），不被尾段小念頭吞成 idea",
+          "core_meaning=null，refined_text 為自然溫和香港書面繁體中文，完整保留「不如明天開始每晚寫下三件做過的事」，不說教"
+        ],
+        "tags_guidance": "[] 或 個人成長",
+        "reference_answer_non_exact": {
+          "semantic_type": "reflection",
+          "needs_review": false,
+          "title": "今晚好攰覺得一事無成，想試下每晚寫低三件做咗嘅事",
+          "core_meaning": null,
+          "refined_text": "今晚好攰，覺得自己一事無成……不如聽日開始每晚寫低三件做咗嘅事。",
+          "tags": []
+        },
+        "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1535,
+        "parsed": {
+          "case_id": "G20V2-11",
+          "core_meaning": null,
+          "needs_review": false,
+          "refined_text": "今晚好累，覺得自己一事無成……不如明天開始，每晚寫下三件做過的事。",
+          "semantic_type": "reflection",
+          "tags": [],
+          "title": "今晚好累，覺得自己一事無成"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.180064889,
+          "prompt_tokens": 3006,
+          "prompt_time": 0.220120547,
+          "completion_tokens": 83,
+          "completion_time": 0.183356608,
+          "total_tokens": 3089,
+          "total_time": 0.403477155
+        }
+      },
+      "gotState": "A",
+      "gotType": "reflection",
+      "expType": "reflection",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "G20V2-12",
+        "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+        "error_cost": "LOW",
+        "test_focus": "A · playbook + Tag CREATE（租約避坑，不可硬塞財務）",
+        "original_text": "簽租約之前一定要問清楚冷氣機同熱水勞壞咗係業主定租客負責維修最好白紙黑字寫落合約付件",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得）",
+          "refined_text 為純淨自然香港書面繁體中文（無「壞咗係」等半口語殘留），且準確修正熱水勞→熱水爐、合約付件→合約附件（非副本）",
+          "Tags 精準 CREATE [\"租務\", \"合約\"]（不可硬塞財務）"
+        ],
+        "tags_guidance": "CREATE 精準新 Tag：如 [\"租務\", \"合約\"]（不應硬塞「財務」）",
+        "reference_answer_non_exact": {
+          "semantic_type": "playbook",
+          "needs_review": false,
+          "title": "簽租約前應書面釐清冷氣與熱水爐維修責任",
+          "core_meaning": "簽租約前應問清楚冷氣機與熱水爐的維修責任歸屬，並白紙黑字寫入合約附件。",
+          "refined_text": "簽租約之前一定要問清楚冷氣機和熱水爐壞了是由業主還是租客負責維修，最好白紙黑字寫進合約附件。",
+          "tags": [
+            "租務",
+            "合約"
+          ]
+        },
+        "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 2383,
+        "parsed": {
+          "case_id": "G20V2-12",
+          "core_meaning": "簽署租約前必須釐清冷氣機及熱水爐的維修責任歸屬，並確保該條款以書面形式寫入合約附件。",
+          "needs_review": false,
+          "refined_text": "簽租約之前一定要問清楚冷氣機和熱水爐壞了是由業主還是租客負責維修，最好白紙黑字寫落合約附件。",
+          "semantic_type": "playbook",
+          "tags": [
+            "租務",
+            "合約"
+          ],
+          "title": "簽租約前須釐清冷氣及熱水爐維修責任並寫入合約附件"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.196972626,
+          "prompt_tokens": 3011,
+          "prompt_time": 0.533254632,
+          "completion_tokens": 143,
+          "completion_time": 0.676055258,
+          "total_tokens": 3154,
+          "total_time": 1.20930989
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "G20V2-15",
+        "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+        "error_cost": "HIGH",
+        "test_focus": "A · playbook（單次修正後成功：嚴防誇大成 100% 成功率）",
+        "original_text": "原本個自動備份腳板第一次跑漏咗兩個欄我加咗欄位核對之後第二次跑終於冇漏下個月再觀察下穩唔穩陣",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得）",
+          "refined_text 為自然香港書面繁體中文（修正腳板→腳本，無「漏咗/冇漏」半口語殘留）",
+          "Core 保留首次漏兩個欄位、第二次無遺漏及下個月再觀察，不使用「首跑/二跑」生硬縮寫，絕不誇大成 100% 徹底修復"
+        ],
+        "tags_guidance": "工作效率",
+        "reference_answer_non_exact": {
+          "semantic_type": "playbook",
+          "needs_review": false,
+          "title": "自動備份腳本加欄位核對後第二次無遺漏，仍待下月觀察",
+          "core_meaning": "自動備份腳本首次漏掉兩個欄位，加入欄位核對後第二次執行未再遺漏，但長期穩定性仍待下月觀察。",
+          "refined_text": "原本的自動備份腳本第一次執行漏了兩個欄位，加入欄位核對後第二次執行終於沒有遺漏，下個月再觀察是否穩陣。",
+          "tags": [
+            "工作效率"
+          ]
+        },
+        "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1467,
+        "parsed": {
+          "case_id": "G20V2-15",
+          "core_meaning": "自動備份腳本首次運行遺漏兩個欄位，經增加欄位核對機制後第二次運行成功，下月將持續觀察其穩定性。",
+          "needs_review": false,
+          "refined_text": "原本的自動備份腳本第一次運行時漏掉了兩個欄位，我增加了欄位核對機制後，第二次運行終於沒有遺漏。下個月再觀察一下是否穩陣。",
+          "semantic_type": "playbook",
+          "tags": [
+            "工作效率"
+          ],
+          "title": "自動備份腳本增加欄位核對後解決漏欄問題，下月觀察穩定性"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.027032576,
+          "prompt_tokens": 3016,
+          "prompt_time": 0.210059394,
+          "completion_tokens": 149,
+          "completion_time": 0.310916369,
+          "total_tokens": 3165,
+          "total_time": 0.520975763
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    }
+  ]
+}

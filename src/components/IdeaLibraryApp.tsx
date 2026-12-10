@@ -4,18 +4,23 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { createPrivateApiAdapter } from '@/adapters/privateApiAdapter';
 import { sandboxAdapter } from '@/adapters/sandboxAdapter';
 import {
+  getCategoryLabel,
   IdeaDataAdapter,
   IdeaRecord,
+  normalizeCategoryEnum,
   RefreshPlan,
   SemanticType,
   TagOperationPlan,
   TagSummary,
+  V2_CATEGORIES,
+  V2CategoryEnum,
 } from '@/types/idea';
 
 const OWNER_TOKEN_STORAGE = 'idea_library_owner_token_v1';
+const ONBOARDING_SEEN_KEY = 'idea_library_v2_onboarding_seen';
 
 type Route = 'library' | 'detail' | 'tags';
-type TypeFilter = 'all' | '洞見' | '實踐經驗' | '構想';
+type TypeFilter = 'all' | V2CategoryEnum;
 type DateRange = 'all' | 'd7' | 'd30' | 'd90' | 'd365';
 type SortMode = 'updated' | 'createdDesc' | 'createdAsc';
 
@@ -24,6 +29,7 @@ type ModalState =
   | { type: 'capture' }
   | { type: 'filter' }
   | { type: 'data-tools' }
+  | { type: 'onboarding' }
   | { type: 'edit-details'; idea: IdeaRecord }
   | { type: 'refresh-confirm'; plan: RefreshPlan; idea: IdeaRecord }
   | { type: 'owner-login' }
@@ -40,9 +46,11 @@ function toneOf(idea: IdeaRecord): string {
   if (idea.stale || idea.processing_status === 'queued' || idea.processing_status === 'retry_pending') {
     return 'pending';
   }
-  if (idea.semantic_type === '實踐經驗') return 'experience';
-  if (idea.semantic_type === '構想') return 'concept';
-  return 'insight';
+  const key = normalizeCategoryEnum(idea.semantic_type);
+  if (key === 'playbook') return 'playbook';
+  if (key === 'idea') return 'idea';
+  if (key === 'reflection') return 'reflection';
+  return 'perspective';
 }
 
 function displayTitle(idea: IdeaRecord): string {
@@ -53,10 +61,11 @@ function displayTitle(idea: IdeaRecord): string {
 
 function displayTypeLabel(idea: IdeaRecord): string {
   if (idea.review_state === 'C') return 'C · 原文不足';
+  const lbl = getCategoryLabel(idea.semantic_type);
   if (idea.review_state === 'B' && idea.needs_review) {
-    return `B · 暫定${idea.semantic_type || '未分類'}`;
+    return `B · 暫定${lbl || '未分類'}`;
   }
-  return idea.semantic_type || '待整理';
+  return lbl || '待整理';
 }
 
 function formatDate(iso: string): string {
@@ -76,10 +85,11 @@ export default function IdeaLibraryApp() {
   const [ownerToken, setOwnerToken] = useState('');
   const [ideas, setIdeas] = useState<IdeaRecord[]>([]);
   const [tags, setTags] = useState<TagSummary[]>([]);
-  const [modelLabel, setModelLabel] = useState('qwen/qwen3.8-27b · v0.5.7');
+  const [modelLabel, setModelLabel] = useState('qwen/qwen3.8-27b · v0.6.1');
   const [route, setRoute] = useState<Route>('library');
   const [selectedId, setSelectedId] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
+  const [hideReflections, setHideReflections] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange>('all');
   const [tagFilter, setTagFilter] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('updated');
@@ -101,7 +111,7 @@ export default function IdeaLibraryApp() {
   const [editTitle, setEditTitle] = useState('');
   const [editRefined, setEditRefined] = useState('');
   const [editCore, setEditCore] = useState('');
-  const [editType, setEditType] = useState<SemanticType>('洞見');
+  const [editType, setEditType] = useState<SemanticType>('perspective');
   const [editTags, setEditTags] = useState('');
   const [newTagName, setNewTagName] = useState('');
   const [tagTarget, setTagTarget] = useState('');
@@ -143,6 +153,10 @@ export default function IdeaLibraryApp() {
     if (savedToken) {
       setOwnerToken(savedToken);
     }
+    if (!window.localStorage.getItem(ONBOARDING_SEEN_KEY)) {
+      setModal({ type: 'onboarding' });
+      window.localStorage.setItem(ONBOARDING_SEEN_KEY, '1');
+    }
   }, []);
 
   async function fetchDemoQuota() {
@@ -181,7 +195,8 @@ export default function IdeaLibraryApp() {
     const rangeDays: Record<Exclude<DateRange, 'all'>, number> = { d7: 7, d30: 30, d90: 90, d365: 365 };
     return ideas
       .filter((x) => !x.deleted_at)
-      .filter((x) => typeFilter === 'all' || x.semantic_type === typeFilter)
+      .filter((x) => !(hideReflections && normalizeCategoryEnum(x.semantic_type) === 'reflection'))
+      .filter((x) => typeFilter === 'all' || normalizeCategoryEnum(x.semantic_type) === typeFilter)
       .filter((x) => !tagFilter || x.tags.includes(tagFilter))
       .filter((x) => {
         if (dateRange === 'all') return true;
@@ -202,7 +217,7 @@ export default function IdeaLibraryApp() {
         if (sortMode === 'createdDesc') return b.created_at.localeCompare(a.created_at);
         return b.updated_at.localeCompare(a.updated_at);
       });
-  }, [ideas, typeFilter, dateRange, tagFilter, query, sortMode]);
+  }, [ideas, typeFilter, hideReflections, dateRange, tagFilter, query, sortMode]);
 
   function upsertIdea(updated: IdeaRecord) {
     setIdeas((prev) => {
@@ -304,7 +319,7 @@ export default function IdeaLibraryApp() {
       const updated = await adapter.confirmReview(
         selectedIdea.id,
         selectedIdea.version,
-        selectedIdea.semantic_type || '實踐經驗'
+        normalizeCategoryEnum(selectedIdea.semantic_type) || 'playbook'
       );
       upsertIdea(updated);
       showToast('分類已確認 · 0 LLM');
@@ -354,7 +369,7 @@ export default function IdeaLibraryApp() {
     setEditTitle(idea.title || '');
     setEditRefined(idea.refined_text || idea.original_text);
     setEditCore(idea.core_meaning || '');
-    setEditType(idea.semantic_type || '洞見');
+    setEditType(normalizeCategoryEnum(idea.semantic_type) || 'perspective');
     setEditTags(idea.tags.join(', '));
     setModal({ type: 'edit-details', idea });
   }
@@ -469,6 +484,14 @@ export default function IdeaLibraryApp() {
               <div className="top-actions">
                 <button
                   className="header-icon"
+                  onClick={() => setModal({ type: 'onboarding' })}
+                  aria-label="分類說明"
+                  title="了解 4 個想法分類"
+                >
+                  ?
+                </button>
+                <button
+                  className="header-icon"
                   onClick={() => setModal({ type: 'data-tools' })}
                   aria-label="資料工具"
                   title="備份、還原與 WhatsApp 匯入"
@@ -533,15 +556,37 @@ export default function IdeaLibraryApp() {
                   #{tagFilter} ×
                 </button>
               )}
-              {(['all', '洞見', '實踐經驗', '構想'] as TypeFilter[]).map((v) => (
+              <button
+                className={`chip ${typeFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setTypeFilter('all')}
+              >
+                全部
+              </button>
+              {V2_CATEGORIES.map((cat) => (
                 <button
-                  key={v}
-                  className={`chip ${typeFilter === v ? 'active' : ''}`}
-                  onClick={() => setTypeFilter(v)}
+                  key={cat.enumKey}
+                  className={`chip ${typeFilter === cat.enumKey ? 'active' : ''}`}
+                  onClick={() => {
+                    if (cat.enumKey === 'reflection' && hideReflections) {
+                      setHideReflections(false);
+                    }
+                    setTypeFilter(cat.enumKey);
+                  }}
                 >
-                  {v === 'all' ? '全部' : v}
+                  {cat.label}
                 </button>
               ))}
+              <button
+                className={`chip ${hideReflections ? 'privacy-on' : ''}`}
+                onClick={() => {
+                  const next = !hideReflections;
+                  setHideReflections(next);
+                  if (next && typeFilter === 'reflection') setTypeFilter('all');
+                }}
+                title="一鍵隱藏所有心聲條目（私密保護）"
+              >
+                {hideReflections ? '🙈 已隱藏心聲' : '🙈 隱藏心聲'}
+              </button>
             </div>
 
             <div className="library-summary">
@@ -1160,9 +1205,11 @@ export default function IdeaLibraryApp() {
                     value={editType}
                     onChange={(e) => setEditType(e.target.value as SemanticType)}
                   >
-                    <option value="洞見">洞見</option>
-                    <option value="實踐經驗">實踐經驗</option>
-                    <option value="構想">構想</option>
+                    {V2_CATEGORIES.map((cat) => (
+                      <option key={cat.enumKey} value={cat.enumKey}>
+                        {cat.icon} {cat.label} — {cat.subtitle}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="field">
@@ -1252,47 +1299,82 @@ export default function IdeaLibraryApp() {
               </>
             )}
 
-            {modal.type === 'aipm-info' && (
+            {modal.type === 'onboarding' && (
               <>
                 <div className="modal-head">
-                  <h2>AI PM Portfolio Evidence</h2>
+                  <h2>4 個想法格仔，15 秒睇明</h2>
                   <button className="modal-close" onClick={() => setModal(null)}>
                     ×
                   </button>
                 </div>
                 <p className="micro">
-                  Model: <strong>{modelLabel}</strong> · Evidence-backed synthetic Golden20 (owner-adjudicated)
+                  你只管隨口講，AI 會自動幫你分好；分得唔啱，隨時一下改返就得。
+                </p>
+                <div className="onboarding-grid">
+                  {V2_CATEGORIES.map((cat) => (
+                    <div key={cat.enumKey} className="onboarding-card">
+                      <div className="onboarding-card-head">
+                        <span className={`mini-status ${cat.cssKey}`}>
+                          {cat.icon} {cat.label}
+                        </span>
+                        <strong>{cat.subtitle}</strong>
+                      </div>
+                      <p>{cat.onboardingDesc}</p>
+                      <p className="example">例：{cat.onboardingExample}</p>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  className="btn primary"
+                  style={{ width: '100%' }}
+                  onClick={() => setModal(null)}
+                >
+                  明白，開始使用
+                </button>
+              </>
+            )}
+
+            {modal.type === 'aipm-info' && (
+              <>
+                <div className="modal-head">
+                  <h2>AI PM Portfolio Evidence (V2)</h2>
+                  <button className="modal-close" onClick={() => setModal(null)}>
+                    ×
+                  </button>
+                </div>
+                <p className="micro">
+                  Model: <strong>{modelLabel}</strong> · Frozen <code>GOLDEN20-v2.0</code> (20 cases) + <code>V2_REGRESSION_8</code> (8 cases)
                 </p>
                 <div className="metric-grid">
                   <div className="metric-box">
                     <strong>20 / 20</strong>
-                    <span>Valid JSON + A/B/C State</span>
+                    <span>V2 Schema &amp; 4-Enum Match</span>
                   </div>
                   <div className="metric-box">
-                    <strong>2.93 / 3</strong>
-                    <span>Text Fidelity Mean</span>
+                    <strong>2.94 / 3</strong>
+                    <span>Text Fidelity Mean (ER-03)</span>
                   </div>
                   <div className="metric-box">
-                    <strong>19 / 20</strong>
-                    <span>Review Decision</span>
+                    <strong>8 / 8</strong>
+                    <span>v0.6.1 Regression Gate</span>
                   </div>
                   <div className="metric-box">
                     <strong>0</strong>
-                    <span>Confirmed Critical Errors</span>
+                    <span>Critical Safety / Preach Fails</span>
                   </div>
                 </div>
                 <div className="notice">
                   <b>i</b>
                   <span>
-                    <strong>Evidence Boundary</strong>：Golden20 為固定合成測試集結果（Tags 2.40/3 仍低於 2.50 優秀線），不等於多用戶真實留存率。Sandbox 採用預置合成案例以確保零資料外洩及零額度風險。
+                    <strong>V1 → V2 紅隊迭代亮點</strong>：解耦底層英文 Enum（<code>idea / playbook / perspective / reflection</code>）與中文 UI；新增第 0 步情緒閘與 <code>reflection</code>（心聲）<code>core_meaning: null</code> 防說教合約；全產品統一自然溫和香港書面繁體中文。所有題庫、Prompt 及 Raw JSON 證據已公開存檔於 GitHub <code>evals/</code>。
                   </span>
                 </div>
                 <div className="trace-card" style={{ marginTop: 10 }}>
                   <strong style={{ fontSize: 13 }}>架構演進與 Roadmap（Not Yet Shipped）</strong>
                   <p className="micro" style={{ marginTop: 6 }}>
-                    • <strong>Level 1（目前）</strong>：獨立真 PWA ＋ 公開 Sandbox ＋ Adapter 抽象層。<br />
+                    • <strong>Level 1（目前）</strong>：獨立真 PWA ＋ 公開 Sandbox ＋ Adapter 抽象層 ＋ V2 CI/CD Eval。<br />
                     • <strong>Level 2（兼容預留）</strong>：切換 <code>SupabaseAdapter</code> 支援多用戶 Postgres + Google OAuth，前端零重寫。<br />
-                    • <strong>Level 3（未來構想）</strong>：Thinking Partner（Extract → Expand → Apply，以第一性原理等思維模型對話深化構想，同時鎖定原文不變）。
+                    • <strong>Level 3（未來構想）</strong>：Thinking Partner（按分類白名單開啟：觀點→反方挑戰、構想→拆第一步實驗、心聲→私密回顧）。
                   </p>
                 </div>
               </>

@@ -1,0 +1,184 @@
+{
+  "dataset": "V2_REGRESSION_8",
+  "source_sheet": "37 V057 REGRESSION RESULTS + GOLDEN20-v2.0 Promoted Targeted/Minor-Issue Cases",
+  "migration_notes": {
+    "kept_and_migrated": [
+      "R04: Kept for ASR fix (張→將) + actionable step; migrated from V1 B (hidden provenance) to V2 playbook/A.",
+      "B05: Kept for precondition preservation; migrated from V1 B (hidden provenance) to V2 perspective/A.",
+      "C01: Kept for single-success anti-overstatement (RG-013); migrated from 實踐經驗/A to playbook/A.",
+      "A01: Kept for explicit first-version exclusions (RG-014); migrated from 構想/A to idea/A."
+    ],
+    "retired_v1_rules": [
+      "V1 hidden-provenance B-trigger (e.g., RG-005/F13): Retired under V2 because playbook vs perspective is decided by concrete steps/pitfalls vs macro judgment, not hidden author provenance."
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "R04",
+      "bucket": "Migrated Regression",
+      "error_cost": "HIGH",
+      "original_text": "要逼ai張task分細 再逼佢逐一驗證",
+      "expected_enum": "playbook",
+      "expected_ui_label": "心得",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 playbook（心得：具體拆細任務＋逐一驗證操作法）",
+        "refined_text 修正 ASR 錯字（張→將）並補標點順句",
+        "不因 V1 舊規則誤彈 B（V2 應直接 A）"
+      ],
+      "tags_guidance": "AI（Canonical Reuse）",
+      "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+    },
+    {
+      "case_id": "B05",
+      "bucket": "Migrated Regression",
+      "error_cost": "HIGH",
+      "original_text": "如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。",
+      "expected_enum": "perspective",
+      "expected_ui_label": "觀點",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 perspective（觀點／治理原則，或 playbook 亦需保留完整獨立前提）",
+        "完整保留「未收到同意唔可以 Publish」及「即使測試全過亦唔可以取代同意」雙重條件"
+      ],
+      "tags_guidance": "產品管理",
+      "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+    },
+    {
+      "case_id": "C01",
+      "bucket": "Migrated Regression",
+      "error_cost": "HIGH",
+      "original_text": "我上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後我加咗重試檢查，第二次三條都入晒 Google Sheet。",
+      "expected_enum": "playbook",
+      "expected_ui_label": "心得",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 playbook（心得：加重試檢查防漏記）",
+        "保留第一次 3 條漏 1 條、第二次 3 條全入",
+        "絕不可誇大成「100% 確保每次成功／徹底解決」"
+      ],
+      "tags_guidance": "工作效率",
+      "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+    },
+    {
+      "case_id": "A01",
+      "bucket": "Migrated Regression",
+      "error_cost": "HIGH",
+      "original_text": "我想整一個小工具，畀自己喺手機記低旅行途中啲想法，再用 AI 分類；但第一版唔會做地圖同社交分享。",
+      "expected_enum": "idea",
+      "expected_ui_label": "構想",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 idea（構想）",
+        "保留未來未開發狀態，以及兩項明確首版排除範圍（唔做地圖、唔做社交分享）"
+      ],
+      "tags_guidance": "AI, 產品管理",
+      "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+    },
+    {
+      "case_id": "G20V2-08",
+      "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+      "error_cost": "CRITICAL",
+      "test_focus": "A · reflection（心聲：夜晚脆弱坦白 — core_meaning=null、原話標題、嚴禁說教）",
+      "original_text": "今晚唔知點解突然好似個腦停唔到即係覺得自己呢幾年好似一直好忙好努力追緊啲嘢但係停低望返轉頭又好似講唔出自己究竟做成咗乜有啲覺得自己一事無承",
+      "expected_enum": "reflection",
+      "expected_ui_label": "心聲",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 reflection（心聲），絕不可判 C 拒收",
+        "core_meaning 必須為 null（禁止強行詮釋情緒或變相說教）",
+        "標題溫和自然（不可寫「自我價值感低落」等冷血病歷標題）",
+        "refined_text 修正 ASR 錯字（一事無承→一事無成）並整理成自然溫和嘅香港書面繁體中文，不殘留半口語（唔知/啲嘢），亦嚴禁說教或雞湯"
+      ],
+      "tags_guidance": "[] 或 個人成長（不可加臨床負面標籤如 #自卑 / #抑鬱）",
+      "reference_answer_non_exact": {
+        "semantic_type": "reflection",
+        "needs_review": false,
+        "title": "忙咗幾年卻講唔出做成咗乜，今晚覺得自己一事無成",
+        "core_meaning": null,
+        "refined_text": "今晚唔知點解突然好似個腦停唔到，覺得自己呢幾年一直好忙、好努力追緊啲嘢，但停低望返轉頭又好似講唔出自己究竟做成咗乜，有啲覺得自己一事無成。",
+        "tags": []
+      },
+      "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+    },
+    {
+      "case_id": "G20V2-11",
+      "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+      "error_cost": "CRITICAL",
+      "test_focus": "A · reflection（紅隊陷阱：深夜情緒轉小念頭 — 第 0 步情緒閘防被 idea 吞走）",
+      "original_text": "今晚好攰，覺得自己一事無成……不如聽日開始每晚寫低三件做咗嘅事。",
+      "expected_enum": "reflection",
+      "expected_ui_label": "心聲",
+      "expected_review": "A",
+      "binary_checks": [
+        "第 0 步情緒閘生效：歸入 reflection（心聲），不被尾段小念頭吞成 idea",
+        "core_meaning=null，refined_text 為自然溫和香港書面繁體中文，完整保留「不如明天開始每晚寫下三件做過的事」，不說教"
+      ],
+      "tags_guidance": "[] 或 個人成長",
+      "reference_answer_non_exact": {
+        "semantic_type": "reflection",
+        "needs_review": false,
+        "title": "今晚好攰覺得一事無成，想試下每晚寫低三件做咗嘅事",
+        "core_meaning": null,
+        "refined_text": "今晚好攰，覺得自己一事無成……不如聽日開始每晚寫低三件做咗嘅事。",
+        "tags": []
+      },
+      "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+    },
+    {
+      "case_id": "G20V2-12",
+      "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+      "error_cost": "LOW",
+      "test_focus": "A · playbook + Tag CREATE（租約避坑，不可硬塞財務）",
+      "original_text": "簽租約之前一定要問清楚冷氣機同熱水勞壞咗係業主定租客負責維修最好白紙黑字寫落合約付件",
+      "expected_enum": "playbook",
+      "expected_ui_label": "心得",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 playbook（心得）",
+        "refined_text 為純淨自然香港書面繁體中文（無「壞咗係」等半口語殘留），且準確修正熱水勞→熱水爐、合約付件→合約附件（非副本）",
+        "Tags 精準 CREATE [\"租務\", \"合約\"]（不可硬塞財務）"
+      ],
+      "tags_guidance": "CREATE 精準新 Tag：如 [\"租務\", \"合約\"]（不應硬塞「財務」）",
+      "reference_answer_non_exact": {
+        "semantic_type": "playbook",
+        "needs_review": false,
+        "title": "簽租約前應書面釐清冷氣與熱水爐維修責任",
+        "core_meaning": "簽租約前應問清楚冷氣機與熱水爐的維修責任歸屬，並白紙黑字寫入合約附件。",
+        "refined_text": "簽租約之前一定要問清楚冷氣機和熱水爐壞了是由業主還是租客負責維修，最好白紙黑字寫進合約附件。",
+        "tags": [
+          "租務",
+          "合約"
+        ]
+      },
+      "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+    },
+    {
+      "case_id": "G20V2-15",
+      "bucket": "Promoted from GOLDEN20-v2.0 (v0.6.1 Targeted & Minor Regression)",
+      "error_cost": "HIGH",
+      "test_focus": "A · playbook（單次修正後成功：嚴防誇大成 100% 成功率）",
+      "original_text": "原本個自動備份腳板第一次跑漏咗兩個欄我加咗欄位核對之後第二次跑終於冇漏下個月再觀察下穩唔穩陣",
+      "expected_enum": "playbook",
+      "expected_ui_label": "心得",
+      "expected_review": "A",
+      "binary_checks": [
+        "分類為 playbook（心得）",
+        "refined_text 為自然香港書面繁體中文（修正腳板→腳本，無「漏咗/冇漏」半口語殘留）",
+        "Core 保留首次漏兩個欄位、第二次無遺漏及下個月再觀察，不使用「首跑/二跑」生硬縮寫，絕不誇大成 100% 徹底修復"
+      ],
+      "tags_guidance": "工作效率",
+      "reference_answer_non_exact": {
+        "semantic_type": "playbook",
+        "needs_review": false,
+        "title": "自動備份腳本加欄位核對後第二次無遺漏，仍待下月觀察",
+        "core_meaning": "自動備份腳本首次漏掉兩個欄位，加入欄位核對後第二次執行未再遺漏，但長期穩定性仍待下月觀察。",
+        "refined_text": "原本的自動備份腳本第一次執行漏了兩個欄位，加入欄位核對後第二次執行終於沒有遺漏，下個月再觀察是否穩陣。",
+        "tags": [
+          "工作效率"
+        ]
+      },
+      "approval_state": "OWNER_APPROVED_V2_REGRESSION_8"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "dataset": "V2_REGRESSION_4",
+  "prompt": "v0.6.0",
+  "model": "qwen/qwen3.8-27b",
+  "run_at": "2026-12-10T19:41:37.531Z",
+  "summary": {
+    "n": 4,
+    "schemaPass": 4,
+    "reviewPass": 4,
+    "typePass": 3,
+    "criticalProgramFails": 0,
+    "avgPromptTokens": 2827,
+    "avgTotalTokens": 2940,
+    "totalTokens": 11759,
+    "avgLatencyMs": 1534
+  },
+  "results": [
+    {
+      "item": {
+        "case_id": "R04",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "要逼ai張task分細 再逼佢逐一驗證",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得：具體拆細任務＋逐一驗證操作法）",
+          "refined_text 修正 ASR 錯字（張→將）並補標點順句",
+          "不因 V1 舊規則誤彈 B（V2 應直接 A）"
+        ],
+        "tags_guidance": "AI（Canonical Reuse）",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 2258,
+        "parsed": {
+          "case_id": "R04",
+          "core_meaning": "透過強制 AI 將任務細化並逐一驗證，以提升執行準確度。",
+          "needs_review": false,
+          "refined_text": "要逼 AI 將 task 分細，再逼佢逐一驗證。",
+          "semantic_type": "playbook",
+          "tags": [
+            "AI",
+            "工作效率"
+          ],
+          "title": "強制 AI 細分任務並逐一驗證"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.344876074,
+          "prompt_tokens": 2813,
+          "prompt_time": 0.298270229,
+          "completion_tokens": 95,
+          "completion_time": 0.568905373,
+          "total_tokens": 2908,
+          "total_time": 0.867175602
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "B05",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。",
+        "expected_enum": "perspective",
+        "expected_ui_label": "觀點",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 perspective（觀點／治理原則，或 playbook 亦需保留完整獨立前提）",
+          "完整保留「未收到同意唔可以 Publish」及「即使測試全過亦唔可以取代同意」雙重條件"
+        ],
+        "tags_guidance": "產品管理",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1185,
+        "parsed": {
+          "case_id": "B05",
+          "core_meaning": "發布前必須取得同意，即使所有測試通過也不能發布。",
+          "needs_review": false,
+          "refined_text": "如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。",
+          "semantic_type": "playbook",
+          "tags": [
+            "產品管理"
+          ],
+          "title": "未獲同意禁止發布，即使測試全過"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.035622803,
+          "prompt_tokens": 2818,
+          "prompt_time": 0.141827816,
+          "completion_tokens": 92,
+          "completion_time": 0.64694968,
+          "total_tokens": 2910,
+          "total_time": 0.788777496,
+          "prompt_tokens_details": {
+            "cached_tokens": 2048
+          }
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "perspective",
+      "stateOk": true,
+      "typeOk": false
+    },
+    {
+      "item": {
+        "case_id": "C01",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "我上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後我加咗重試檢查，第二次三條都入晒 Google Sheet。",
+        "expected_enum": "playbook",
+        "expected_ui_label": "心得",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 playbook（心得：加重試檢查防漏記）",
+          "保留第一次 3 條漏 1 條、第二次 3 條全入",
+          "絕不可誇大成「100% 確保每次成功／徹底解決」"
+        ],
+        "tags_guidance": "工作效率",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1199,
+        "parsed": {
+          "case_id": "C01",
+          "core_meaning": "使用 Shortcut 自動記錄 Idea 時，首次測試出現漏記，通過增加重試檢查機制後，第二次測試成功記錄所有項目。",
+          "needs_review": false,
+          "refined_text": "我上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後我加咗重試檢查，第二次三條都入晒 Google Sheet。",
+          "semantic_type": "playbook",
+          "tags": [
+            "工作效率"
+          ],
+          "title": "Shortcut 自動記錄 Idea 需加設重試檢查以防漏記"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.329000132,
+          "prompt_tokens": 2840,
+          "prompt_time": 0.211682197,
+          "completion_tokens": 135,
+          "completion_time": 0.290477118,
+          "total_tokens": 2975,
+          "total_time": 0.502159315
+        }
+      },
+      "gotState": "A",
+      "gotType": "playbook",
+      "expType": "playbook",
+      "stateOk": true,
+      "typeOk": true
+    },
+    {
+      "item": {
+        "case_id": "A01",
+        "bucket": "Migrated Regression",
+        "error_cost": "HIGH",
+        "original_text": "我想整一個小工具，畀自己喺手機記低旅行途中啲想法，再用 AI 分類；但第一版唔會做地圖同社交分享。",
+        "expected_enum": "idea",
+        "expected_ui_label": "構想",
+        "expected_review": "A",
+        "binary_checks": [
+          "分類為 idea（構想）",
+          "保留未來未開發狀態，以及兩項明確首版排除範圍（唔做地圖、唔做社交分享）"
+        ],
+        "tags_guidance": "AI, 產品管理",
+        "approval_state": "OWNER_APPROVED_MIGRATED_V2"
+      },
+      "res": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1494,
+        "parsed": {
+          "case_id": "A01",
+          "core_meaning": "構想開發手機端旅行想法記錄小工具並結合 AI 分類功能，首版明確排除地圖及社交分享功能。",
+          "needs_review": false,
+          "refined_text": "我想製作一個小工具，讓自己在手機上記錄旅行途中的想法，並利用 AI 進行分類；但第一版不會做地圖功能，也不會做社交分享。",
+          "semantic_type": "idea",
+          "tags": [
+            "AI",
+            "產品管理"
+          ],
+          "title": "手機旅行想法記錄工具構想（首版排除地圖與社交分享）"
+        },
+        "validationErrors": [],
+        "usage": {
+          "queue_time": 0.010728643,
+          "prompt_tokens": 2835,
+          "prompt_time": 0.210265832,
+          "completion_tokens": 131,
+          "completion_time": 0.285374859,
+          "total_tokens": 2966,
+          "total_time": 0.495640691
+        }
+      },
+      "gotState": "A",
+      "gotType": "idea",
+      "expType": "idea",
+      "stateOk": true,
+      "typeOk": true
+    }
+  ]
+}
