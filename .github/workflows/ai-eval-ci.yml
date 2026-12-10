@@ -3,10 +3,6 @@ name: AI Quality & PWA CI/CD
 on:
   push:
     branches: [main]
-    paths:
-      - 'evals/**'
-      - 'src/app/api/demo-ai/**'
-      - 'src/**'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,10 +26,24 @@ on:
 
 jobs:
   build-and-typecheck:
-    name: Next.js Build & TypeScript Check
+    name: Next.js Build & TypeScript Check (0 Token)
     runs-on: ubuntu-latest
+    outputs:
+      ai_changed: ${{ steps.detect.outputs.ai_changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Detect AI / Prompt changes
+        id: detect
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "ai_changed=true" >> $GITHUB_OUTPUT
+          elif git diff --name-only HEAD~1 HEAD | grep -Eq '^(evals/|src/app/api/demo-ai/)'; then
+            echo "ai_changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "ai_changed=false" >> $GITHUB_OUTPUT
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -42,8 +52,9 @@ jobs:
       - run: npm run build
 
   ai-prompt-eval-gate:
-    name: AI Prompt Regression Gate
+    name: AI Prompt Regression Gate (runs only when AI/Prompt changes or manual)
     needs: build-and-typecheck
+    if: needs.build-and-typecheck.outputs.ai_changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
