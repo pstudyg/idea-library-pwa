@@ -10,8 +10,8 @@ import {
   TagSummary,
 } from '@/types/idea';
 
-const STORAGE_KEY = 'idea_library_sandbox_v2';
-const TAGS_KEY = 'idea_library_sandbox_tags_v2';
+const STORAGE_KEY = 'idea_library_sandbox_v2_1';
+const TAGS_KEY = 'idea_library_sandbox_tags_v2_1';
 
 function cloneSeed(): IdeaRecord[] {
   return JSON.parse(JSON.stringify(SANDBOX_SEED_IDEAS)) as IdeaRecord[];

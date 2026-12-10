@@ -2,14 +2,14 @@ import { IdeaRecord } from '@/types/idea';
 
 /**
  * 100% synthetic Cantonese demo cases (zero private user data).
- * Mirrors the exact A / B / C, Stale Guard, and 429->200 Trace behaviors
- * documented in Idea Library AI PM Portfolio v0.5.7.
+ * Mirrors the exact V2 (v0.6.1) 4-category taxonomy (idea / playbook / perspective / reflection),
+ * State A/C honesty, Stale Guard, and 429->200 Trace behaviors.
  */
 export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
   {
-    id: 'demo-b-venue-001',
-    captured_at: '2026-10-30T09:12:00.000Z',
-    source_timestamp: '2026-10-30T09:12:00.000Z',
+    id: 'demo-a-venue-001',
+    captured_at: '2026-12-10T09:12:00.000Z',
+    source_timestamp: '2026-12-10T09:12:00.000Z',
     source: 'iPhone Shortcut',
     source_detail: '語音轉錄（粵語）',
     original_text: '下次租場做活動之前，最好影低晒場地啲燈光同音響器材狀態，廢事還場嗰陣有爭拗。',
@@ -18,36 +18,36 @@ export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
     tags: ['活動管理', '風險防範'],
     user_note: '',
     status: 'active',
-    created_at: '2026-10-30T09:12:00.000Z',
-    updated_at: '2026-10-30T09:12:08.000Z',
-    request_id: 'demo_req_b_001',
+    created_at: '2026-12-10T09:12:00.000Z',
+    updated_at: '2026-12-10T09:12:08.000Z',
+    request_id: 'demo_req_a_001',
     version: 2,
     deleted_at: '',
     refined_text: '下次租借場地舉辦活動前，建議先拍下場地燈光及音響器材的現況，以免歸還場地時出現爭議。',
     core_meaning: '租場前應先拍照記錄現場設備狀態，預防歸還時產生糾紛。',
-    needs_review: true,
-    review_state: 'B',
+    needs_review: false,
+    review_state: 'A',
     source_version: 1,
-    last_analyzed_source_hash: 'hash_b_v1',
+    last_analyzed_source_hash: 'hash_a_venue_v2',
     processing_status: 'ready',
     processing_error_code: '',
     retry_count: 0,
     ai_result_version: 1,
     manual_edit_mask: [],
     review_confirmed_at: '',
-    analysis_request_id: 'anl_demo_b_001',
-    analysis_updated_at: '2026-10-30T09:12:07.860Z',
+    analysis_request_id: 'anl_demo_a_001',
+    analysis_updated_at: '2026-12-10T09:12:07.860Z',
     prompt_version: 'v0.6.1',
     model_id: 'qwen/qwen3.8-27b',
     stale: false,
-    trace_id: 'trc_20261030_001',
-    demo_label: 'B · 暫定分類（需作者確認）',
+    trace_id: 'trc_20261210_001',
+    demo_label: 'A · 心得（具體避坑步驟 · 免彈 B 確認）',
     trace_events: [
       { step: '1. Intake Received', at: '09:12:00.00', status: 'ok', detail: 'iPhone Shortcut webhook authenticated & deduped' },
       { step: '2. Source Stored', at: '09:12:00.42', status: 'ok', detail: 'original_text saved before AI call (source_version=1)' },
-      { step: '3. Groq / Qwen v0.5.7', at: '09:12:07.51', status: 'ok', detail: 'HTTP 200 · 4,180 tokens · provisional type=實踐經驗, needs_review=true (B)' },
-      { step: '4. Deterministic Validator', at: '09:12:07.65', status: 'ok', detail: '7-field JSON schema + A/B/C state + source_version check passed' },
-      { step: '5. Guarded Commit', at: '09:12:07.86', status: 'ok', detail: 'Committed in 7.86s · awaiting 0-LLM human confirmation' },
+      { step: '3. Groq / Qwen v0.6.1', at: '09:12:01.95', status: 'ok', detail: 'HTTP 200 · 3,120 tokens · semantic_type=playbook (心得), needs_review=false (A)' },
+      { step: '4. Deterministic Validator', at: '09:12:02.05', status: 'ok', detail: 'V2 7-field JSON schema + 4-enum + source_version check passed' },
+      { step: '5. Guarded Commit', at: '09:12:02.18', status: 'ok', detail: 'Committed in 2.18s · zero unnecessary B review friction' },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
     demo_label: 'C · 原文不足（AI 誠實拒答）',
     trace_events: [
       { step: '1. Source Stored', at: '19:04:00.15', status: 'ok', detail: 'Incomplete voice transcript safely preserved' },
-      { step: '2. Groq / Qwen v0.5.7', at: '19:04:04.70', status: 'ok', detail: 'Abstention (C): semantic_type=null, title=null, tags=[], needs_review=true' },
+      { step: '2. Groq / Qwen v0.6.1', at: '19:04:04.70', status: 'ok', detail: 'Abstention (C): semantic_type=null, title=null, tags=[], needs_review=true' },
       { step: '3. Application Validator', at: '19:04:05.00', status: 'ok', detail: 'Verified zero hallucinated title/tags; waiting for author to supplement & Refresh' },
     ],
   },
@@ -173,7 +173,7 @@ export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
     demo_label: 'A · 觀點（可試改原文觸發已過時）',
     trace_events: [
       { step: '1. Source Stored', at: '11:20:00.08', status: 'ok', detail: 'Captured directly via PWA (source_version=1)' },
-      { step: '2. Groq / Qwen v0.5.7', at: '11:20:05.80', status: 'ok', detail: 'HTTP 200 · classified as 洞見 (A), preserved subjective framing (我覺得)' },
+      { step: '2. Groq / Qwen v0.6.1', at: '11:20:05.80', status: 'ok', detail: 'HTTP 200 · classified as perspective (觀點 · A), preserved subjective framing (我覺得)' },
       { step: '3. Guarded Commit', at: '11:20:06.00', status: 'ok', detail: 'Committed cleanly · manual edits will trigger stale guard instead of auto-calling LLM' },
     ],
   },
@@ -215,7 +215,7 @@ export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
     demo_label: 'A · 構想（Phase 3 願景）',
     trace_events: [
       { step: '1. Source Stored', at: '22:15:00.12', status: 'ok', detail: 'Stored original_text (source_version=1)' },
-      { step: '2. Groq / Qwen v0.5.7', at: '22:15:05.72', status: 'ok', detail: 'HTTP 200 · classified as 構想 (A), reused canonical tags [AI 產品, 產品設計]' },
+      { step: '2. Groq / Qwen v0.6.1', at: '22:15:05.72', status: 'ok', detail: 'HTTP 200 · classified as idea (構想 · A), reused canonical tags [AI 產品, 產品設計]' },
       { step: '3. Guarded Commit', at: '22:15:06.00', status: 'ok', detail: 'Committed cleanly' },
     ],
   },
