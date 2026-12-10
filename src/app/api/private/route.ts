@@ -42,6 +42,10 @@ export async function POST(req: NextRequest) {
     const text = await upstreamRes.text();
     try {
       const parsed = JSON.parse(text);
+      if (parsed && parsed.ok === false && parsed.error) {
+        const status = String(parsed.error).includes('UNAUTHORIZED') ? 401 : 400;
+        return NextResponse.json(parsed, { status });
+      }
       return NextResponse.json(parsed, { status: upstreamRes.ok ? 200 : upstreamRes.status });
     } catch {
       return NextResponse.json(
