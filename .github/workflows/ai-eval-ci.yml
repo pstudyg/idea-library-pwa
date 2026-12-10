@@ -1,0 +1,72 @@
+name: AI Quality & PWA CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'evals/**'
+      - 'src/app/api/demo-ai/**'
+      - 'src/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: 'Evaluation dataset (v057_regression4 or golden20)'
+        required: true
+        default: 'v057_regression4'
+        type: choice
+        options:
+          - v057_regression4
+          - golden20
+      baseline:
+        description: 'Baseline prompt version'
+        required: true
+        default: 'v0.5.7'
+      candidate:
+        description: 'Candidate prompt version'
+        required: true
+        default: 'v0.5.8'
+
+jobs:
+  build-and-typecheck:
+    name: Next.js Build & TypeScript Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+
+  ai-prompt-eval-gate:
+    name: AI Prompt Regression Gate
+    needs: build-and-typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Automated A/B Prompt Eval
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL_ID: qwen/qwen3.8-27b
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "⚠️ GROQ_API_KEY secret not set in GitHub Repository Secrets — skipping live LLM eval gate." >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+          DATASET="${{ github.event.inputs.dataset || 'v057_regression4' }}"
+          BASELINE="${{ github.event.inputs.baseline || 'v0.5.7' }}"
+          CANDIDATE="${{ github.event.inputs.candidate || 'v0.5.8' }}"
+          node evals/run_eval.mjs --dataset "$DATASET" --baseline "$BASELINE" --candidate "$CANDIDATE"
+      - name: Upload Eval Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-report
+          path: evals/reports/*.md
+          if-no-files-found: ignore

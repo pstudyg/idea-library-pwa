@@ -1,0 +1,35 @@
+{
+  "fixture": "EVALUATION_FIXTURE_v0.2",
+  "topics": [
+    {
+      "canonical": "AI",
+      "aliases": "人工智能、Artificial Intelligence",
+      "meaning": "AI 模型、Agent、AI 工具與相關技術或操作；同義詞必須統一成 AI。"
+    },
+    {
+      "canonical": "產品管理",
+      "aliases": "",
+      "meaning": "產品需求、User Problem、需求驗證、產品方向、MVP 設計。"
+    },
+    {
+      "canonical": "工作效率",
+      "aliases": "",
+      "meaning": "個人工作流程、時間運用、效率與執行管理。"
+    },
+    {
+      "canonical": "個人成長",
+      "aliases": "",
+      "meaning": "個人反思、習慣改善、價值觀及成長。"
+    },
+    {
+      "canonical": "財務",
+      "aliases": "",
+      "meaning": "理財、支出、預算及金錢管理。"
+    },
+    {
+      "canonical": "創業",
+      "aliases": "",
+      "meaning": "商業模式、新生意嘅開發、創業營運。"
+    }
+  ]
+}

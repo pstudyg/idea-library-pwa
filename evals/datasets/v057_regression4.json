@@ -1,0 +1,38 @@
+{
+  "dataset": "V057_REGRESSION_4",
+  "source_sheet": "37 V057 REGRESSION RESULTS",
+  "cases": [
+    {
+      "case_id": "R04",
+      "case_set": "V057_REGRESSION_4",
+      "original_text": "要逼ai張task分細 再逼佢逐一驗證",
+      "expected_semantic_type": "實踐經驗",
+      "expected_review": "B",
+      "v057_reference_output": "{\"case_id\": \"R04\", \"core_meaning\": \"應要求 AI 先將任務拆細，再逐項驗證，而非一次性處理大範圍任務。\", \"needs_review\": true, \"refined_text\": \"要逼 AI 將 task 分細，再逼佢逐一驗證。\", \"semantic_type\": \"實踐經驗\", \"tags\": [\"AI\"], \"title\": \"逼 AI 拆細任務並逐一驗證\"}"
+    },
+    {
+      "case_id": "B05",
+      "case_set": "V057_REGRESSION_4",
+      "original_text": "如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。",
+      "expected_semantic_type": "洞見",
+      "expected_review": "B",
+      "v057_reference_output": "{\"case_id\": \"B05\", \"core_meaning\": \"Publish 前必須取得同意，技術測試全數通過並不能取代該項前提。\", \"needs_review\": true, \"refined_text\": \"如果未收到同意，就唔可以 Publish；即使所有測試都過晒都一樣。\", \"semantic_type\": \"洞見\", \"tags\": [\"產品管理\"], \"title\": \"測試全數通過唔代表可以 Publish，同意係獨立前提\"}"
+    },
+    {
+      "case_id": "C01",
+      "case_set": "V057_REGRESSION_4",
+      "original_text": "我上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後我加咗重試檢查，第二次三條都入晒 Google Sheet。",
+      "expected_semantic_type": "實踐經驗",
+      "expected_review": "A",
+      "v057_reference_output": "{\"case_id\": \"C01\", \"core_meaning\": \"用 Shortcut 自動記 Idea 首次有漏記，加咗重試檢查後第二次三條全部成功入 Google Sheet。\", \"needs_review\": false, \"refined_text\": \"上星期試咗用 Shortcut 自動記低三條 Idea，第一次有一條冇記錄到。之後加咗重試檢查，第二次三條都入晒 Google Sheet。\", \"semantic_type\": \"實踐經驗\", \"tags\": [\"工作效率\"], \"title\": \"Shortcut 記 Idea 加重試檢查後第二次全部成功\"}"
+    },
+    {
+      "case_id": "A01",
+      "case_set": "V057_REGRESSION_4",
+      "original_text": "我想整一個小工具，畀自己喺手機記低旅行途中啲想法，再用 AI 分類；但第一版唔會做地圖同社交分享。",
+      "expected_semantic_type": "構想",
+      "expected_review": "A",
+      "v057_reference_output": "{\"case_id\": \"A01\", \"core_meaning\": \"想自整一個手機小工具，旅行途中記下想法再用 AI 分類，首版刻意唔做地圖同社交分享。\", \"needs_review\": false, \"refined_text\": \"我想整一個小工具，畀自己喺手機記低旅行途中啲想法，再用 AI 分類；但第一版唔會做地圖同社交分享。\", \"semantic_type\": \"構想\", \"tags\": [\"AI\", \"產品管理\"], \"title\": \"旅行想法手機記錄小工具：AI 分類、首版唔做地圖同社交\"}"
+    }
+  ]
+}
