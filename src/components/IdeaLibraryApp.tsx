@@ -16,11 +16,14 @@ const OWNER_TOKEN_STORAGE = 'idea_library_owner_token_v1';
 
 type Route = 'library' | 'detail' | 'tags';
 type TypeFilter = 'all' | '洞見' | '實踐經驗' | '構想';
+type DateRange = 'all' | 'd7' | 'd30' | 'd90' | 'd365';
 type SortMode = 'updated' | 'createdDesc' | 'createdAsc';
 
 type ModalState =
   | null
   | { type: 'capture' }
+  | { type: 'filter' }
+  | { type: 'data-tools' }
   | { type: 'edit-details'; idea: IdeaRecord }
   | { type: 'refresh-confirm'; plan: RefreshPlan; idea: IdeaRecord }
   | { type: 'owner-login' }
@@ -77,6 +80,7 @@ export default function IdeaLibraryApp() {
   const [route, setRoute] = useState<Route>('library');
   const [selectedId, setSelectedId] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
+  const [dateRange, setDateRange] = useState<DateRange>('all');
   const [tagFilter, setTagFilter] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('updated');
   const [query, setQuery] = useState('');
@@ -173,10 +177,18 @@ export default function IdeaLibraryApp() {
 
   const filteredIdeas = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const nowMs = Date.now();
+    const rangeDays: Record<Exclude<DateRange, 'all'>, number> = { d7: 7, d30: 30, d90: 90, d365: 365 };
     return ideas
       .filter((x) => !x.deleted_at)
       .filter((x) => typeFilter === 'all' || x.semantic_type === typeFilter)
       .filter((x) => !tagFilter || x.tags.includes(tagFilter))
+      .filter((x) => {
+        if (dateRange === 'all') return true;
+        const ts = new Date(x.source_timestamp || x.created_at).getTime();
+        if (Number.isNaN(ts)) return true;
+        return (nowMs - ts) / 86400000 <= rangeDays[dateRange];
+      })
       .filter(
         (x) =>
           !q ||
@@ -190,7 +202,7 @@ export default function IdeaLibraryApp() {
         if (sortMode === 'createdDesc') return b.created_at.localeCompare(a.created_at);
         return b.updated_at.localeCompare(a.updated_at);
       });
-  }, [ideas, typeFilter, tagFilter, query, sortMode]);
+  }, [ideas, typeFilter, dateRange, tagFilter, query, sortMode]);
 
   function upsertIdea(updated: IdeaRecord) {
     setIdeas((prev) => {
@@ -457,6 +469,14 @@ export default function IdeaLibraryApp() {
               <div className="top-actions">
                 <button
                   className="header-icon"
+                  onClick={() => setModal({ type: 'data-tools' })}
+                  aria-label="資料工具"
+                  title="備份、還原與 WhatsApp 匯入"
+                >
+                  ⋯
+                </button>
+                <button
+                  className="header-icon"
                   onClick={() => loadAll(adapter)}
                   aria-label="重新載入"
                   disabled={busy}
@@ -487,18 +507,27 @@ export default function IdeaLibraryApp() {
               </label>
               <button
                 className="iconbtn"
-                onClick={() =>
-                  setSortMode((s) =>
-                    s === 'updated' ? 'createdDesc' : s === 'createdDesc' ? 'createdAsc' : 'updated'
-                  )
-                }
-                title="切換排序"
+                onClick={() => setModal({ type: 'filter' })}
+                title="篩選與排序"
+                aria-label="篩選與排序"
               >
-                ⇅
+                ☰
               </button>
             </div>
 
             <div className="chips">
+              {dateRange !== 'all' && (
+                <button className="chip active" onClick={() => setDateRange('all')}>
+                  {dateRange === 'd7'
+                    ? '過去 7 天'
+                    : dateRange === 'd30'
+                      ? '過去 30 天'
+                      : dateRange === 'd90'
+                        ? '過去 3 個月'
+                        : '過去 1 年'}{' '}
+                  ×
+                </button>
+              )}
               {tagFilter && (
                 <button className="chip active" onClick={() => setTagFilter('')}>
                   #{tagFilter} ×
@@ -903,6 +932,152 @@ export default function IdeaLibraryApp() {
       {modal && (
         <div className="modal-backdrop" onClick={() => setModal(null)}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            {modal.type === 'filter' && (
+              <>
+                <div className="modal-head">
+                  <h2>篩選與排序</h2>
+                  <button className="modal-close" onClick={() => setModal(null)}>
+                    ×
+                  </button>
+                </div>
+                <div className="field">
+                  <label>日期範圍</label>
+                  <div className="chips" style={{ flexWrap: 'wrap', paddingBottom: 4 }}>
+                    {(
+                      [
+                        ['all', '全部時間'],
+                        ['d7', '過去 7 天'],
+                        ['d30', '過去 30 天'],
+                        ['d90', '過去 3 個月'],
+                        ['d365', '過去 1 年'],
+                      ] as Array<[DateRange, string]>
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        className={`chip ${dateRange === val ? 'active' : ''}`}
+                        onClick={() => setDateRange(val)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="field">
+                  <label>排序方式</label>
+                  <div className="chips" style={{ flexWrap: 'wrap', paddingBottom: 4 }}>
+                    {(
+                      [
+                        ['updated', '最新更新'],
+                        ['createdDesc', '建立日期（新到舊）'],
+                        ['createdAsc', '建立日期（舊到新）'],
+                      ] as Array<[SortMode, string]>
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        className={`chip ${sortMode === val ? 'active' : ''}`}
+                        onClick={() => setSortMode(val)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  className="btn primary"
+                  style={{ width: '100%', marginTop: 10 }}
+                  onClick={() => {
+                    setModal(null);
+                    showToast('篩選與排序已套用');
+                  }}
+                >
+                  套用篩選
+                </button>
+              </>
+            )}
+
+            {modal.type === 'data-tools' && (
+              <>
+                <div className="modal-head">
+                  <h2>資料工具（0 LLM）</h2>
+                  <button className="modal-close" onClick={() => setModal(null)}>
+                    ×
+                  </button>
+                </div>
+                <p className="micro">
+                  還原只支援安全合併（Merge，唔會覆寫既有 ID）；所有匯入與還原皆為 0 LLM。
+                </p>
+                <div className="field">
+                  <label>1. 下載 JSON 備份</label>
+                  <button
+                    className="btn"
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      try {
+                        const json = await adapter.exportBackup();
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+                        link.download = `idea-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                        link.click();
+                        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+                        showToast('已下載 JSON 備份');
+                      } catch (err) {
+                        showToast(err instanceof Error ? err.message : '匯出失敗');
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  >
+                    下載 JSON 備份
+                  </button>
+                </div>
+                <div className="field">
+                  <label>2. 合併還原 JSON 備份</label>
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setBusy(true);
+                      try {
+                        const res = await adapter.restoreBackup(await file.text());
+                        setModal(null);
+                        await loadAll(adapter);
+                        showToast(`已安全合併還原 ${res.restored} 條 Ideas（0 LLM）`);
+                      } catch (err) {
+                        showToast(err instanceof Error ? err.message : '還原失敗');
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  />
+                </div>
+                <div className="field">
+                  <label>3. 匯入 WhatsApp Chat TXT</label>
+                  <input
+                    type="file"
+                    accept="text/plain,.txt"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setBusy(true);
+                      try {
+                        const res = await adapter.importWhatsAppText(await file.text());
+                        setModal(null);
+                        await loadAll(adapter);
+                        showToast(`已匯入 ${res.imported} 條，略過 ${res.duplicates} 條重複（0 LLM）`);
+                      } catch (err) {
+                        showToast(err instanceof Error ? err.message : '匯入失敗');
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  />
+                </div>
+              </>
+            )}
+
             {modal.type === 'capture' && (
               <>
                 <div className="modal-head">

@@ -137,5 +137,8 @@ export interface IdeaDataAdapter {
     affected_fields: string[];
     user_reason: string;
   }): Promise<{ ok: boolean; duplicate?: boolean }>;
+  exportBackup(): Promise<string>;
+  restoreBackup(json: string): Promise<{ ok: boolean; restored: number }>;
+  importWhatsAppText(text: string): Promise<{ ok: boolean; imported: number; duplicates: number }>;
   resetDemo?(): Promise<BootstrapResponse>;
 }

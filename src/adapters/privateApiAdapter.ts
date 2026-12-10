@@ -56,5 +56,9 @@ export function createPrivateApiAdapter(token: string): IdeaDataAdapter {
     },
     submitFeedback: (payload) =>
       call<{ ok: boolean; duplicate?: boolean }>('submitIdeaFeedback', payload),
+    exportBackup: () => call<string>('exportBackup'),
+    restoreBackup: (json) => call<{ ok: boolean; restored: number }>('restoreBackup', { json, mode: 'merge' }),
+    importWhatsAppText: (text) =>
+      call<{ ok: boolean; imported: number; duplicates: number }>('importWhatsAppText', { text }),
   };
 }

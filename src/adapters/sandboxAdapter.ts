@@ -484,6 +484,108 @@ export const sandboxAdapter: IdeaDataAdapter = {
     return { ok: true, duplicate: false };
   },
 
+  async exportBackup() {
+    const ideas = readIdeas();
+    return JSON.stringify(
+      {
+        schema: 'idea-library-pwa-sandbox-backup-v1',
+        exported_at: new Date().toISOString(),
+        ideas,
+        tags: buildTagSummary(ideas),
+      },
+      null,
+      2
+    );
+  },
+
+  async restoreBackup(json: string) {
+    const parsed = JSON.parse(json);
+    const incoming: IdeaRecord[] = Array.isArray(parsed?.ideas) ? parsed.ideas : [];
+    const current = readIdeas();
+    const existingIds = new Set(current.map((i) => i.id));
+    let restored = 0;
+    for (const item of incoming) {
+      if (item && typeof item.id === 'string' && !existingIds.has(item.id)) {
+        current.unshift(item);
+        existingIds.add(item.id);
+        restored++;
+      }
+    }
+    writeIdeas(current);
+    return { ok: true, restored };
+  },
+
+  async importWhatsAppText(text: string) {
+    const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/);
+    const pattern = /^(?:\[)?(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:am|pm|上午|下午)?)(?:\])?\s*(?:(?:-|–)\s*)?([^:]+):\s*([\s\S]*)$/i;
+    const messages: Array<{ timestamp: string; sender: string; text: string }> = [];
+    let current: { timestamp: string; sender: string; text: string } | null = null;
+    for (const line of lines) {
+      const m = line.match(pattern);
+      if (m) {
+        if (current) messages.push(current);
+        current = { timestamp: `${m[1]} ${m[2]}`.trim(), sender: m[3].trim(), text: m[4].trim() };
+      } else if (current) {
+        current.text = `${current.text}\n${line}`.trim();
+      }
+    }
+    if (current) messages.push(current);
+    const valid = messages.filter(
+      (m) => m.text && m.text !== '<Media omitted>' && m.text !== '媒體檔案省略'
+    );
+    const ideas = readIdeas();
+    const existingReq = new Set(ideas.map((i) => i.request_id));
+    const now = new Date().toISOString();
+    let imported = 0;
+    let duplicates = 0;
+    for (const msg of valid) {
+      const reqId = 'wa_' + simpleHash(`${msg.timestamp}\n${msg.sender}\n${msg.text}`);
+      if (existingReq.has(reqId)) {
+        duplicates++;
+        continue;
+      }
+      existingReq.add(reqId);
+      ideas.unshift({
+        id: 'wa_' + Date.now().toString(36) + '_' + imported,
+        captured_at: now,
+        source_timestamp: msg.timestamp,
+        source: 'WhatsApp 匯入',
+        source_detail: msg.sender,
+        original_text: msg.text,
+        semantic_type: '',
+        title: '',
+        tags: [],
+        user_note: '',
+        status: 'inbox',
+        created_at: now,
+        updated_at: now,
+        request_id: reqId,
+        version: 1,
+        deleted_at: '',
+        refined_text: '',
+        core_meaning: '',
+        needs_review: false,
+        review_state: 'A',
+        source_version: 1,
+        last_analyzed_source_hash: '',
+        processing_status: 'queued',
+        processing_error_code: '',
+        retry_count: 0,
+        ai_result_version: 0,
+        manual_edit_mask: [],
+        review_confirmed_at: '',
+        analysis_request_id: '',
+        analysis_updated_at: '',
+        prompt_version: '',
+        model_id: '',
+        stale: false,
+      });
+      imported++;
+    }
+    writeIdeas(ideas);
+    return { ok: true, imported, duplicates };
+  },
+
   async resetDemo() {
     const seed = cloneSeed();
     writeIdeas(seed);
