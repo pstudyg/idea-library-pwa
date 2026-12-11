@@ -2,6 +2,7 @@ export type V2CategoryEnum = 'idea' | 'playbook' | 'perspective' | 'reflection';
 export type SemanticType =
   | V2CategoryEnum
   | '構想'
+  | '實戰'
   | '心得'
   | '觀點'
   | '心聲'
@@ -33,7 +34,7 @@ export const V2_CATEGORIES: CategoryMeta[] = [
   },
   {
     enumKey: 'playbook',
-    label: '心得',
+    label: '實戰',
     icon: '🧭',
     subtitle: '具體做法、步驟或踩坑教訓',
     onboardingDesc: '做某件事嘅具體步驟，或者親身踩過、下次唔想再中伏嘅教訓。',
@@ -63,7 +64,7 @@ export const V2_CATEGORIES: CategoryMeta[] = [
 export function normalizeCategoryEnum(raw?: string | null): V2CategoryEnum | '' {
   const s = String(raw || '').trim().toLowerCase();
   if (s === 'idea' || raw === '構想') return 'idea';
-  if (s === 'playbook' || raw === '心得' || raw === '實踐經驗') return 'playbook';
+  if (s === 'playbook' || raw === '實戰' || raw === '心得' || raw === '實踐經驗') return 'playbook';
   if (s === 'perspective' || raw === '觀點' || raw === '洞見') return 'perspective';
   if (s === 'reflection' || raw === '心聲') return 'reflection';
   return '';

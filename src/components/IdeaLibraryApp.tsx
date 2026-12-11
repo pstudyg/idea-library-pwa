@@ -17,7 +17,7 @@ import {
 } from '@/types/idea';
 
 const OWNER_TOKEN_STORAGE = 'idea_library_owner_token_v1';
-const ONBOARDING_SEEN_KEY = 'idea_library_v2_onboarding_seen';
+const ONBOARDING_SEEN_KEY = 'idea_library_v2_onboarding_seen_v2';
 
 type Route = 'library' | 'detail' | 'tags';
 type TypeFilter = 'all' | V2CategoryEnum;
@@ -576,6 +576,13 @@ export default function IdeaLibraryApp() {
                   {cat.label}
                 </button>
               ))}
+              <button
+                className="chip"
+                onClick={() => setModal({ type: 'onboarding' })}
+                title="查看 4 個想法分類說明"
+              >
+                📖 分類指南
+              </button>
               <button
                 className={`chip ${hideReflections ? 'privacy-on' : ''}`}
                 onClick={() => {

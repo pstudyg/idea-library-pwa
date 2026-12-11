@@ -41,11 +41,11 @@ export const SANDBOX_SEED_IDEAS: IdeaRecord[] = [
     model_id: 'qwen/qwen3.8-27b',
     stale: false,
     trace_id: 'trc_20261210_001',
-    demo_label: 'A · 心得（具體避坑步驟 · 免彈 B 確認）',
+    demo_label: 'A · 實戰（具體避坑步驟 · 免彈 B 確認）',
     trace_events: [
       { step: '1. Intake Received', at: '09:12:00.00', status: 'ok', detail: 'iPhone Shortcut webhook authenticated & deduped' },
       { step: '2. Source Stored', at: '09:12:00.42', status: 'ok', detail: 'original_text saved before AI call (source_version=1)' },
-      { step: '3. Groq / Qwen v0.6.1', at: '09:12:01.95', status: 'ok', detail: 'HTTP 200 · 3,120 tokens · semantic_type=playbook (心得), needs_review=false (A)' },
+      { step: '3. Groq / Qwen v0.6.1', at: '09:12:01.95', status: 'ok', detail: 'HTTP 200 · 3,120 tokens · semantic_type=playbook (實戰), needs_review=false (A)' },
       { step: '4. Deterministic Validator', at: '09:12:02.05', status: 'ok', detail: 'V2 7-field JSON schema + 4-enum + source_version check passed' },
       { step: '5. Guarded Commit', at: '09:12:02.18', status: 'ok', detail: 'Committed in 2.18s · zero unnecessary B review friction' },
     ],
